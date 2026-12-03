@@ -1,5 +1,8 @@
 """Register dye lot spectral retrieval business actions."""
-from . import spectral_profiles, swatches, stock_certificates, spectral_search, blend_proposals
+from . import (
+    spectral_profiles, swatches, stock_certificates, spectral_search,
+    blend_proposals, redye_jobs,
+)
 
 
 def configure(db):
@@ -7,6 +10,7 @@ def configure(db):
     swatches.configure(db)
     stock_certificates.configure(db)
     blend_proposals.configure(db)
+    redye_jobs.configure(db)
 
 
 ACTIONS = {
@@ -32,5 +36,16 @@ ACTIONS = {
     "blend-proposal-history": blend_proposals.history,
     "audit-lot-certificates": stock_certificates.certificate_gaps,
     "spectral-tolerance": spectral_search.spectral_tolerance,
+    "open-redye-job": redye_jobs.open_job,
+    "get-redye-job": redye_jobs.read_job,
+    "redye-ledger": redye_jobs.ledger,
+    "record-dosing": redye_jobs.record_dosing,
+    "record-retest": redye_jobs.record_retest,
+    "recommend-redye-lot": redye_jobs.recommend,
+    "issue-redye-handover": redye_jobs.issue_handover,
+    "get-redye-handover": redye_jobs.get_handover,
 }
-REPLAY_ACTIONS = ('stage-spectrum-profile', 'activate-spectrum-profile', 'ingest-swatch', 'certify-lot')
+REPLAY_ACTIONS = (
+    'stage-spectrum-profile', 'activate-spectrum-profile', 'ingest-swatch', 'certify-lot',
+    'open-redye-job', 'record-dosing',
+)

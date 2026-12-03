@@ -5,7 +5,8 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from service.application import Application
-from service.domain.workflow import ACTIONS, configure
+from service.domain.workflow import ACTIONS, REPLAY_ACTIONS, configure
+from service.errors import ServiceError
 from service.scenario import Step, load_steps, play
 
 
@@ -60,6 +61,31 @@ class OperatorScenario(unittest.TestCase):
         completed = play(app, steps)
         self.assertEqual(completed["passed"], 1)
         self.assertEqual(app.recent_actions(), [])
+
+    def test_redye_scenario_replays_idempotently_after_partial_failure(self):
+        # A run-id is a retry handle: replaying the prefix already committed must
+        # return stored receipts instead of dosing the same vat a second time.
+        app = Application(self.path, configure, ACTIONS, REPLAY_ACTIONS)
+        steps = load_steps("fixtures/redye-demo.json")
+        prefix = steps[:11]  # through the duplicated dosing_ref booking
+        first = play(app, prefix, run_id="redye-r1")
+        self.assertEqual(first["passed"], len(prefix))
+        second = play(app, prefix, run_id="redye-r1")
+        self.assertEqual(second["passed"], len(prefix))
+        dosing = [entry for entry in second["steps"]
+                  if entry["action"] == "record-dosing"]
+        self.assertTrue(all(entry["replayed"] for entry in dosing))
+        ledger = app.dispatch("redye-ledger", {"job": "GARMENT-1"})[0]
+        self.assertEqual(len(ledger["events"]), 1)
+
+    def test_redye_scenario_full_replay_is_rejected_on_completed_state(self):
+        app = Application(self.path, configure, ACTIONS, REPLAY_ACTIONS)
+        steps = load_steps("fixtures/redye-demo.json")
+        play(app, steps, run_id="redye-r2")
+        # Volatile, non-idempotent actions re-execute against the completed state.
+        with self.assertRaises(ServiceError) as error:
+            play(app, steps, run_id="redye-r2")
+        self.assertEqual(error.exception.code, "vat_already_dosed")
 
     def test_cli_and_direct_domain_see_same_persisted_state(self):
         app = Application(self.path, configure, ACTIONS)

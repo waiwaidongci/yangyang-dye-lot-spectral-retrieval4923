@@ -29,3 +29,52 @@ Content-Type: application/json
     "max_delta": 400
   }
 }
+
+###
+
+POST {{base}}/v1/actions/open-redye-job
+Content-Type: application/json
+
+{
+  "job": "GARMENT-1",
+  "day": "2026-11-05",
+  "fiber": "cotton",
+  "target": [1000, 1100, 1200, 1300, 1400, 1500],
+  "vats": [
+    {"vat": "A", "grams": 500},
+    {"vat": "B", "grams": 300}
+  ],
+  "illuminants": {
+    "daylight": {"weights": [1, 2, 3, 2, 1, 1], "max_delta": 400},
+    "store": {"weights": [1, 1, 2, 3, 2, 1], "max_delta": 300}
+  }
+}
+
+###
+
+POST {{base}}/v1/actions/record-dosing
+Idempotency-Key: dose-a1
+Content-Type: application/json
+
+{
+  "job": "GARMENT-1",
+  "day": "2026-11-05",
+  "vat": "A",
+  "lot_key": "LOT-1",
+  "grams": 500,
+  "dosing_ref": "dose-a1"
+}
+
+###
+
+POST {{base}}/v1/actions/recommend-redye-lot
+Content-Type: application/json
+
+{"job": "GARMENT-1", "day": "2026-11-06", "vat": "B"}
+
+###
+
+POST {{base}}/v1/actions/issue-redye-handover
+Content-Type: application/json
+
+{"job": "GARMENT-1", "day": "2026-11-06", "vat": "A"}

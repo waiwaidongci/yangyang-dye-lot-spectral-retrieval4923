@@ -1,0 +1,442 @@
+[
+  {
+    "action": "stage-spectrum-profile",
+    "data": {
+      "version": "p1",
+      "settings": {
+        "fibers": [
+          "cotton"
+        ],
+        "weights": [
+          1,
+          2,
+          3,
+          2,
+          1,
+          1
+        ],
+        "max_delta": 400
+      }
+    },
+    "expect": {
+      "version": "p1"
+    }
+  },
+  {
+    "action": "activate-spectrum-profile",
+    "data": {
+      "version": "p1",
+      "starts": "2026-11-01"
+    },
+    "expect": {
+      "activation": 1
+    }
+  },
+  {
+    "action": "ingest-swatch",
+    "data": {
+      "key": "LOT-1",
+      "revision": 1,
+      "data": {
+        "fiber": "cotton",
+        "recipe": "INK-1",
+        "reflectance": [
+          1010,
+          1110,
+          1205,
+          1295,
+          1410,
+          1490
+        ],
+        "sampled": "2026-10-20"
+      }
+    },
+    "expect": {
+      "admitted": true
+    }
+  },
+  {
+    "action": "ingest-swatch",
+    "data": {
+      "key": "LOT-2",
+      "revision": 1,
+      "data": {
+        "fiber": "cotton",
+        "recipe": "INK-2",
+        "reflectance": [
+          1012,
+          1108,
+          1206,
+          1296,
+          1408,
+          1492
+        ],
+        "sampled": "2026-10-21"
+      }
+    },
+    "expect": {
+      "admitted": true
+    }
+  },
+  {
+    "action": "ingest-swatch",
+    "data": {
+      "key": "LOT-9",
+      "revision": 1,
+      "data": {
+        "fiber": "cotton",
+        "recipe": "INK-9",
+        "reflectance": [
+          1900,
+          1900,
+          1900,
+          1900,
+          1900,
+          1900
+        ],
+        "sampled": "2026-10-22"
+      }
+    },
+    "expect": {
+      "admitted": true
+    }
+  },
+  {
+    "action": "certify-lot",
+    "data": {
+      "key": "LOT-1",
+      "version": 1,
+      "starts": "2026-11-02",
+      "config": {
+        "passed": true,
+        "certified_revision": 1,
+        "stock_grams": 6000,
+        "through": "2026-12-31"
+      }
+    },
+    "expect": {
+      "control_version": 1
+    }
+  },
+  {
+    "action": "certify-lot",
+    "data": {
+      "key": "LOT-2",
+      "version": 1,
+      "starts": "2026-11-02",
+      "config": {
+        "passed": true,
+        "certified_revision": 1,
+        "stock_grams": 4000,
+        "through": "2026-12-31"
+      }
+    },
+    "expect": {
+      "control_version": 1
+    }
+  },
+  {
+    "action": "certify-lot",
+    "data": {
+      "key": "LOT-9",
+      "version": 1,
+      "starts": "2026-11-02",
+      "config": {
+        "passed": true,
+        "certified_revision": 1,
+        "stock_grams": 5000,
+        "through": "2026-12-31"
+      }
+    },
+    "expect": {
+      "control_version": 1
+    }
+  },
+  {
+    "action": "open-redye-job",
+    "data": {
+      "job": "GARMENT-1",
+      "day": "2026-11-05",
+      "fiber": "cotton",
+      "target": [
+        1000,
+        1100,
+        1200,
+        1300,
+        1400,
+        1500
+      ],
+      "vats": [
+        {
+          "vat": "A",
+          "grams": 500
+        },
+        {
+          "vat": "B",
+          "grams": 300
+        }
+      ],
+      "illuminants": {
+        "daylight": {
+          "weights": [
+            1,
+            2,
+            3,
+            2,
+            1,
+            1
+          ],
+          "max_delta": 400
+        },
+        "store": {
+          "weights": [
+            1,
+            1,
+            2,
+            3,
+            2,
+            1
+          ],
+          "max_delta": 300
+        }
+      }
+    },
+    "expect": {
+      "job": "GARMENT-1"
+    }
+  },
+  {
+    "action": "record-dosing",
+    "data": {
+      "job": "GARMENT-1",
+      "day": "2026-11-05",
+      "vat": "A",
+      "lot_key": "LOT-1",
+      "grams": 500,
+      "dosing_ref": "dose-a1"
+    },
+    "expect": {
+      "seq": 1,
+      "vat": "A",
+      "lot_key": "LOT-1"
+    }
+  },
+  {
+    "action": "record-dosing",
+    "data": {
+      "job": "GARMENT-1",
+      "day": "2026-11-05",
+      "vat": "A",
+      "lot_key": "LOT-1",
+      "grams": 500,
+      "dosing_ref": "dose-a1"
+    },
+    "expect": {
+      "seq": 1,
+      "vat": "A",
+      "lot_key": "LOT-1"
+    }
+  },
+  {
+    "action": "recommend-redye-lot",
+    "data": {
+      "job": "GARMENT-1",
+      "day": "2026-11-06",
+      "vat": "B"
+    },
+    "expect": {
+      "status": "recommended",
+      "vat": "B"
+    }
+  },
+  {
+    "action": "record-dosing",
+    "data": {
+      "job": "GARMENT-1",
+      "day": "2026-11-06",
+      "vat": "B",
+      "lot_key": "LOT-2",
+      "grams": 300,
+      "dosing_ref": "dose-b1"
+    },
+    "expect": {
+      "seq": 2,
+      "vat": "B",
+      "lot_key": "LOT-2"
+    }
+  },
+  {
+    "action": "issue-redye-handover",
+    "data": {
+      "job": "GARMENT-1",
+      "day": "2026-11-06",
+      "vat": "A"
+    },
+    "expect": {
+      "status": "issued",
+      "vat": "A",
+      "lot_key": "LOT-1"
+    }
+  },
+  {
+    "action": "record-retest",
+    "data": {
+      "job": "GARMENT-1",
+      "day": "2026-11-07",
+      "vat": "B",
+      "reflectance": [
+        1012,
+        1108,
+        1206,
+        1296,
+        1408,
+        1492
+      ]
+    },
+    "expect": {
+      "seq": 3,
+      "kind": "retest"
+    }
+  },
+  {
+    "action": "issue-redye-handover",
+    "data": {
+      "job": "GARMENT-1",
+      "day": "2026-11-08",
+      "vat": "B"
+    },
+    "expect": {
+      "status": "issued",
+      "vat": "B",
+      "lot_key": "LOT-2"
+    }
+  },
+  {
+    "action": "get-redye-handover",
+    "data": {
+      "job": "GARMENT-1",
+      "vat": "A"
+    },
+    "expect": {
+      "status": "frozen",
+      "vat": "A"
+    }
+  },
+  {
+    "action": "open-redye-job",
+    "data": {
+      "job": "GARMENT-2",
+      "day": "2026-11-09",
+      "fiber": "cotton",
+      "target": [
+        1000,
+        1100,
+        1200,
+        1300,
+        1400,
+        1500
+      ],
+      "vats": [
+        {
+          "vat": "A",
+          "grams": 400
+        },
+        {
+          "vat": "B",
+          "grams": 200
+        }
+      ],
+      "illuminants": {
+        "daylight": {
+          "weights": [
+            1,
+            2,
+            3,
+            2,
+            1,
+            1
+          ],
+          "max_delta": 200
+        },
+        "store": {
+          "weights": [
+            1,
+            1,
+            2,
+            3,
+            2,
+            1
+          ],
+          "max_delta": 150
+        }
+      }
+    },
+    "expect": {
+      "job": "GARMENT-2"
+    }
+  },
+  {
+    "action": "record-dosing",
+    "data": {
+      "job": "GARMENT-2",
+      "day": "2026-11-09",
+      "vat": "A",
+      "lot_key": "LOT-1",
+      "grams": 400,
+      "dosing_ref": "g2-dose-a"
+    },
+    "expect": {
+      "vat": "A",
+      "lot_key": "LOT-1"
+    }
+  },
+  {
+    "action": "record-retest",
+    "data": {
+      "job": "GARMENT-2",
+      "day": "2026-11-10",
+      "vat": "A",
+      "reflectance": [
+        1900,
+        1900,
+        1900,
+        1900,
+        1900,
+        1900
+      ]
+    },
+    "expect": {
+      "kind": "retest"
+    }
+  },
+  {
+    "action": "recommend-redye-lot",
+    "data": {
+      "job": "GARMENT-2",
+      "day": "2026-11-10",
+      "vat": "B"
+    },
+    "expect": {
+      "status": "held",
+      "vat": "B"
+    }
+  },
+  {
+    "action": "issue-redye-handover",
+    "data": {
+      "job": "GARMENT-2",
+      "day": "2026-11-11",
+      "vat": "A"
+    },
+    "error": 409
+  },
+  {
+    "action": "redye-ledger",
+    "data": {
+      "job": "GARMENT-1"
+    },
+    "expect": {
+      "job": "GARMENT-1"
+    }
+  }
+]

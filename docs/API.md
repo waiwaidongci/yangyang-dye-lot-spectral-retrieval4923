@@ -13,3 +13,9 @@ POST 请求使用 application/json 和固定 Content-Length，最多 256 KiB。�
 
 只有明确声明可重放的动作才使用 Idempotency-Key。业务读取始终重新读取状态或权限。
 审计接口只返回动作、时间和输入摘要。
+
+两缸补染动作（`open-redye-job`、`record-dosing`、`record-retest`、
+`recommend-redye-lot`、`issue-redye-handover`、`get-redye-handover`、
+`redye-ledger`、`get-redye-job`）走同一 `/v1/actions/{action}` 入口；其中
+`open-redye-job` 与 `record-dosing` 支持 Idempotency-Key，投料还以 `dosing_ref`
+做领域层去重，重试不重复扣料。
