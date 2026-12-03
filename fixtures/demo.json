@@ -1,0 +1,401 @@
+[
+  {
+    "action": "stage-spectrum-profile",
+    "data": {
+      "version": "spring",
+      "settings": {
+        "fibers": [
+          "cotton",
+          "wool"
+        ],
+        "weights": [
+          1,
+          2,
+          3,
+          2,
+          1,
+          1
+        ],
+        "max_delta": 400
+      }
+    },
+    "expect": {
+      "version": "spring"
+    }
+  },
+  {
+    "action": "activate-spectrum-profile",
+    "data": {
+      "version": "spring",
+      "starts": "2026-10-01"
+    },
+    "expect": {
+      "activation": 1
+    }
+  },
+  {
+    "action": "ingest-swatch",
+    "data": {
+      "key": "SOURCE-71",
+      "revision": 1,
+      "data": {
+        "fiber": "cotton",
+        "recipe": "INK-118",
+        "reflectance": [
+          1200,
+          1450,
+          1800,
+          2000,
+          2500,
+          2700
+        ],
+        "sampled": "2026-09-20"
+      }
+    },
+    "expect": {
+      "admitted": true
+    }
+  },
+  {
+    "action": "ingest-swatch",
+    "data": {
+      "key": "SOURCE-92",
+      "revision": 1,
+      "data": {
+        "fiber": "cotton",
+        "recipe": "INK-190",
+        "reflectance": [
+          1400,
+          1600,
+          1880,
+          2050,
+          2600,
+          2800
+        ],
+        "sampled": "2026-09-21"
+      }
+    },
+    "expect": {
+      "admitted": true
+    }
+  },
+  {
+    "action": "certify-lot",
+    "data": {
+      "version": 1,
+      "starts": "2026-10-02",
+      "config": {
+        "passed": true,
+        "certified_revision": 1,
+        "stock_grams": 8500,
+        "through": "2026-10-24"
+      },
+      "key": "SOURCE-71"
+    },
+    "expect": {
+      "control_version": 1
+    }
+  },
+  {
+    "action": "certify-lot",
+    "data": {
+      "version": 1,
+      "starts": "2026-10-02",
+      "config": {
+        "passed": true,
+        "certified_revision": 1,
+        "stock_grams": 8500,
+        "through": "2026-10-24"
+      },
+      "key": "SOURCE-92"
+    },
+    "expect": {
+      "control_version": 1
+    }
+  },
+  {
+    "action": "recall-dye-lots",
+    "data": {
+      "day": "2026-10-09",
+      "criteria": {
+        "fiber": "cotton",
+        "target": [
+          1200,
+          1470,
+          1800,
+          2010,
+          2500,
+          2700
+        ],
+        "grams": 7000
+      }
+    },
+    "expect": {
+      "total": 2,
+      "policy_version": "spring"
+    }
+  },
+  {
+    "action": "recall-dye-lots",
+    "data": {
+      "day": "2026-10-09",
+      "criteria": {
+        "fiber": "silk",
+        "target": [
+          1200,
+          1470,
+          1800,
+          2010,
+          2500,
+          2700
+        ],
+        "grams": 7000
+      }
+    },
+    "error": 422
+  },
+  {
+    "action": "issue-blend-proposal",
+    "data": {
+      "day": "2026-10-09",
+      "criteria": {
+        "fiber": "cotton",
+        "target": [
+          1200,
+          1470,
+          1800,
+          2010,
+          2500,
+          2700
+        ],
+        "grams": 7000
+      },
+      "key": "SOURCE-71",
+      "client": "dispatch",
+      "client_ref": "lookup-931",
+      "blend_factor": 85
+    },
+    "expect": {
+      "status": "issued",
+      "key": "SOURCE-71"
+    }
+  },
+  {
+    "action": "ingest-swatch",
+    "data": {
+      "key": "SOURCE-71",
+      "revision": 2,
+      "data": {
+        "fiber": "cotton",
+        "recipe": "INK-118",
+        "reflectance": [
+          1200,
+          1450,
+          1800,
+          2000,
+          2500,
+          12000
+        ],
+        "sampled": "2026-09-20"
+      }
+    },
+    "expect": {
+      "admitted": false
+    }
+  },
+  {
+    "action": "get-swatch",
+    "data": {
+      "key": "SOURCE-71"
+    },
+    "expect": {
+      "source": {
+        "active": true,
+        "checksum": "2bf51f7123d178f8d304c48830f047edc6fc71e34ab9c59a6c80fc185903b484",
+        "data": {
+          "fiber": "cotton",
+          "recipe": "INK-118",
+          "reflectance": [
+            1200,
+            1450,
+            1800,
+            2000,
+            2500,
+            2700
+          ],
+          "sampled": "2026-09-20"
+        },
+        "key": "SOURCE-71",
+        "revision": 1
+      }
+    }
+  },
+  {
+    "action": "stage-spectrum-profile",
+    "data": {
+      "version": "autumn",
+      "settings": {
+        "fibers": [
+          "cotton",
+          "wool"
+        ],
+        "weights": [
+          1,
+          2,
+          4,
+          2,
+          1,
+          1
+        ],
+        "max_delta": 350
+      }
+    },
+    "expect": {
+      "version": "autumn"
+    }
+  },
+  {
+    "action": "activate-spectrum-profile",
+    "data": {
+      "version": "autumn",
+      "starts": "2026-10-12"
+    },
+    "expect": {
+      "activation": 2
+    }
+  },
+  {
+    "action": "recall-dye-lots",
+    "data": {
+      "day": "2026-10-12",
+      "criteria": {
+        "fiber": "cotton",
+        "target": [
+          1200,
+          1470,
+          1800,
+          2010,
+          2500,
+          2700
+        ],
+        "grams": 7000
+      }
+    },
+    "expect": {
+      "total": 2,
+      "policy_version": "autumn"
+    }
+  },
+  {
+    "action": "certify-lot",
+    "data": {
+      "key": "SOURCE-71",
+      "version": 2,
+      "starts": "2026-10-13",
+      "config": {
+        "passed": false,
+        "certified_revision": 2,
+        "stock_grams": 8500,
+        "through": "2026-10-24"
+      }
+    },
+    "expect": {
+      "control_version": 2
+    }
+  },
+  {
+    "action": "recall-dye-lots",
+    "data": {
+      "day": "2026-10-13",
+      "criteria": {
+        "fiber": "cotton",
+        "target": [
+          1200,
+          1470,
+          1800,
+          2010,
+          2500,
+          2700
+        ],
+        "grams": 7000
+      }
+    },
+    "expect": {
+      "total": 1
+    }
+  },
+  {
+    "action": "activate-spectrum-profile",
+    "data": {
+      "version": "spring",
+      "starts": "2026-10-14",
+      "reason": "rollback"
+    },
+    "expect": {
+      "activation": 3,
+      "version": "spring"
+    }
+  },
+  {
+    "action": "recall-dye-lots",
+    "data": {
+      "day": "2026-10-14",
+      "criteria": {
+        "fiber": "cotton",
+        "target": [
+          1200,
+          1470,
+          1800,
+          2010,
+          2500,
+          2700
+        ],
+        "grams": 7000
+      }
+    },
+    "expect": {
+      "total": 1,
+      "policy_version": "spring"
+    }
+  },
+  {
+    "action": "ingest-swatch",
+    "data": {
+      "key": "SOURCE-92",
+      "revision": 2,
+      "active": false,
+      "data": {}
+    },
+    "expect": {
+      "admitted": true
+    }
+  },
+  {
+    "action": "recall-dye-lots",
+    "data": {
+      "day": "2026-10-14",
+      "criteria": {
+        "fiber": "cotton",
+        "target": [
+          1200,
+          1470,
+          1800,
+          2010,
+          2500,
+          2700
+        ],
+        "grams": 7000
+      }
+    },
+    "expect": {
+      "total": 0
+    }
+  },
+  {
+    "action": "blend-proposal-history",
+    "data": {
+      "client": "dispatch",
+      "day": "2026-10-14"
+    }
+  }
+]

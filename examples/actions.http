@@ -1,0 +1,31 @@
+@base = http://127.0.0.1:19504
+
+GET {{base}}/health
+
+###
+
+GET {{base}}/v1/actions
+
+###
+
+POST {{base}}/v1/actions/stage-spectrum-profile
+Content-Type: application/json
+
+{
+  "version": "spring",
+  "settings": {
+    "fibers": [
+      "cotton",
+      "wool"
+    ],
+    "weights": [
+      1,
+      2,
+      3,
+      2,
+      1,
+      1
+    ],
+    "max_delta": 400
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "settings": {
+    "fibers": [
+      "cotton",
+      "wool"
+    ],
+    "weights": [
+      1,
+      2,
+      3,
+      2,
+      1,
+      1
+    ],
+    "max_delta": 400
+  },
+  "next_settings": {
+    "fibers": [
+      "cotton",
+      "wool"
+    ],
+    "weights": [
+      1,
+      2,
+      4,
+      2,
+      1,
+      1
+    ],
+    "max_delta": 350
+  },
+  "record": {
+    "fiber": "cotton",
+    "recipe": "INK-118",
+    "reflectance": [
+      1200,
+      1450,
+      1800,
+      2000,
+      2500,
+      2700
+    ],
+    "sampled": "2026-09-20"
+  },
+  "other_record": {
+    "fiber": "cotton",
+    "recipe": "INK-190",
+    "reflectance": [
+      1400,
+      1600,
+      1880,
+      2050,
+      2600,
+      2800
+    ],
+    "sampled": "2026-09-21"
+  },
+  "dirty_record": {
+    "fiber": "cotton",
+    "recipe": "INK-118",
+    "reflectance": [
+      1200,
+      1450,
+      1800,
+      2000,
+      2500,
+      12000
+    ],
+    "sampled": "2026-09-20"
+  },
+  "control": {
+    "passed": true,
+    "certified_revision": 1,
+    "stock_grams": 8500,
+    "through": "2026-10-24"
+  },
+  "block": {
+    "passed": false,
+    "certified_revision": 2,
+    "stock_grams": 8500,
+    "through": "2026-10-24"
+  },
+  "criteria": {
+    "fiber": "cotton",
+    "target": [
+      1200,
+      1470,
+      1800,
+      2010,
+      2500,
+      2700
+    ],
+    "grams": 7000
+  },
+  "query_failure": {
+    "fiber": "silk",
+    "target": [
+      1200,
+      1470,
+      1800,
+      2010,
+      2500,
+      2700
+    ],
+    "grams": 7000
+  },
+  "delivery_option": {
+    "blend_factor": 85
+  },
+  "result_field": "blend_proposal",
+  "actions": [
+    "stage-spectrum-profile",
+    "activate-spectrum-profile",
+    "spectrum-profile",
+    "spectrum-timeline",
+    "spectrum-profile-diff",
+    "ingest-swatch",
+    "get-swatch",
+    "swatch-revisions",
+    "swatch-quarantine",
+    "certify-lot",
+    "lot-certificate",
+    "lot-certificate-history",
+    "lot-coverage",
+    "recall-dye-lots",
+    "explain-dye-lot",
+    "compare-spectra-days",
+    "issue-blend-proposal",
+    "blend-proposal-status",
+    "revoke-blend-proposal",
+    "blend-proposal-history",
+    "audit-lot-certificates",
+    "spectral-tolerance"
+  ]
+}
